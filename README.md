@@ -37,6 +37,18 @@ The built-in **Check for updates** (records view, sidebar foot) only *notifies*:
 
 The [v0.1.0 release](https://github.com/turlamai/bitsmith/releases/tag/v0.1.0) reports five successful build legs, signed update-manifest verification and a macOS arm64 DMG launch smoke. Its macOS packages are ad-hoc signed, not Developer ID signed or notarized; Linux and Windows real-machine installation smoke is still outstanding. Consult each release's verification status and treat unqualified packages as development builds.
 
+## Command line for agents
+
+Every core use case is also a typed operation that an AI agent or script can call; `racket cli.rkt --help` lists the operation table. Results are JSON, the exit code is 0 on success, 1 for an operation error and 2 for a usage error.
+
+```bash
+racket cli.rkt inspect path=fw.hex
+racket cli.rkt crc path=fw.hex preset=CRC-32/MPEG-2 start=0x08008000 end=0x0800FFFF
+racket cli.rkt crc path=fw.bin preset=sum8 start=0x08000000 end=0x0800000F value=reject
+```
+
+`inspect` detects the format, verifies every record checksum and reports segments, gaps and the records that failed verification. `crc` computes a CRC or checksum over an address range (`CRC-32/MPEG-2`, `CRC-32/ISO-HDLC`, `CRC-16/XMODEM`, `sum8`); unmapped bytes inside the range are filled with `0xFF` or `0x00`, or `reject` fails instead. Editing and conversion are GUI-only for now (#28).
+
 ## Data and privacy
 
 The intended workflow is fully local. Firmware contents must not be sent to online converters or a cloud service; no account is part of the core design. Treat every edited image as untrusted until independent format, checksum and target-memory-map validation succeeds. Keep the original input and a backup.
@@ -47,12 +59,13 @@ The intended workflow is fully local. Firmware contents must not be sent to onli
 
 ### Building from source
 
-Requires [Racket](https://racket-lang.org/) 9.0+ with the `glaze` package installed (`raco pkg install --auto glaze`) and `crypto` (`raco pkg install --auto crypto`, needed by the update check).
+Requires [Racket](https://racket-lang.org/) 9.0+ with the `glaze` package installed (`raco pkg install --auto glaze`), `keel` for the command line (`raco pkg install --auto git+https://github.com/turlamai/keel.git`) and `crypto` (`raco pkg install --auto crypto`, needed by the update check).
 
 ```bash
-raco test shared/engine/   # engine unit tests (round-trip verified samples)
+raco test shared/engine/   # engine unit tests + agent operation table (round-trip verified samples)
 raco glaze schema check    # API contract against the reviewed baseline
 raco glaze verify          # native-window acceptance: loads, asserts, screenshots
+racket cli.rkt --help      # agent entry: the operation table as a command line
 racket main.rkt            # run the desktop workbench
 ```
 

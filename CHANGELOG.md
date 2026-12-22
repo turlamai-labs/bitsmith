@@ -9,6 +9,12 @@ this file's release section.
 
 ### Added
 
+- Agent command line: `racket cli.rkt` exposes Bitsmith through a Keel
+  operation table (`shared/engine/operations.rkt`). `inspect` detects the
+  format, verifies every record checksum and reports segments, gaps and
+  failed records; `crc` computes CRC-32/MPEG-2, CRC-32/ISO-HDLC,
+  CRC-16/XMODEM or sum8 over an address range. Editing and conversion stay
+  GUI-only for now (#28).
 - Patch operation: write hexadecimal bytes at an absolute address onto the working copy (`48 B1 08 47` or `48B10847`). Bytes that land in an unmapped range are reported as new data, and a patch that would change nothing blocks the apply. Designed into the prototype first; closes the MVP Edit gap left when the prototype shipped seven operation cards.
 
 ### Changed

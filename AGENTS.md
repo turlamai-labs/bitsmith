@@ -11,6 +11,13 @@ Professional firmware-image workbench, glaze line. Local by design.
 Start with `raco glaze inspect --json`; run `raco glaze schema check --json`
 before merging an API change.
 
+| 入口 | 技术栈 | 目录 | 状态 |
+|---|---|---|---|
+| 桌面（macOS / Windows / Linux） | Glaze 线 + 原生 WebView 宿主 | `main.rkt`、`public/` | 可用 |
+| agent 入口（CLI） | Keel 操作表 + `keel/cli` | `shared/engine/operations.rkt`、`cli.rkt` | 可用（格式识别、解析校验、CRC；编辑与转换暂未开放） |
+
+核心用例在引擎的操作表上，CLI 只是它的适配层；做法见 `tlai-product` 的 `references/policy.md`「核心能力可被 agent 调用」。
+
 ## 实现路由（agent 按任务读真源）
 
 - 实现界面以 `design/prototype/` 为准：对照 HTML/CSS/JS 与实物截图验收。
@@ -29,6 +36,7 @@ before merging an API change.
 - Frontend chrome strings live in `public/i18n.js` (en + zh tables keyed by
   `data-i18n`); engine-side explanation strings live in `shared/i18n/`.
   Both tables must stay key-aligned (中英同源).
+- `racket cli.rkt --help` — agent 入口：列出操作表；`raco test shared/engine/` 含 `operations-test.rkt` 的入口契约。
 
 ## Release and update discipline
 
@@ -48,3 +56,4 @@ before merging an API change.
 - 嵌入样例一律合成（`shared/spec.md` 有已验证清单），零公司/项目信息进仓。
 - 任何进仓的 checksum/CRC 示例必须可验证（round-trip）。
 - 解释文案是产品核心资产，不是注释：教学级质量，中英同源（i18n 键稳定）。
+- **agent 入口**：agent 能做的事只在 `shared/engine/operations.rkt` 的操作表里声明，`cli.rkt` 用 `keel/cli` 把它变成命令行。新增 agent 能力先加进操作表，不绕过它写第二个入口。

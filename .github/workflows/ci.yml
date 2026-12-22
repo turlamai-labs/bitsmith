@@ -33,6 +33,10 @@ jobs:
       - name: Install crypto
         run: raco pkg install --auto --no-docs --skip-installed crypto
 
+      # The agent operation table and CLI are built on keel (#28).
+      - name: Install keel
+        run: raco pkg install --auto --no-docs --skip-installed git+https://github.com/turlamai/keel.git
+
       - name: Version consistency
         run: bash scripts/check-release-version.sh
 
