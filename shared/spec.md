@@ -30,8 +30,9 @@ FBL developers do daily (fill, offset, crop, merge, convert, CRC).
    crop address range, merge multiple images (FBL+APP), format conversion
    with configurable strategy (S1/S2/S3, line length, fill value, BIN base).
 3. **Compute** — CRC/checksum over any address range. Presets must include:
-   CRC-32/MPEG-2 (poly 0x04C11DB7, init 0xFFFFFFFF, xorout 0xFFFFFFFF,
-   no reflection — automotive), CRC-32/ISO-HDLC (zlib), CRC-16/XMODEM,
+   CRC-32/MPEG-2 (poly 0x04C11DB7, init 0xFFFFFFFF, xorout 0x00000000,
+   no reflection — automotive, check value 0x0376E6E7), CRC-32/BZIP2 (same
+   poly/init, xorout 0xFFFFFFFF), CRC-32/ISO-HDLC (zlib), CRC-16/XMODEM,
    simple sum8.
 
 ## Phase 2 (confirmed out of MVP)

@@ -69,7 +69,8 @@
    'note-convert-bin "BIN materialises every hole with the chosen fill value. Address metadata is replaced by the explicit base assumption."
 
    ;; ---- CRC preset notes ----
-   'crc-note-mpeg2 "Automotive project preset · xorout follows the project brief (0xFFFFFFFF). Conventional MPEG-2 uses xorout 0x00000000."
+   'crc-note-mpeg2 "Automotive preset (AUTOSAR SecOC and friends) · poly 0x04C11DB7, init 0xFFFFFFFF, xorout 0x00000000, no reflection; check value 0x0376E6E7."
+   'crc-note-bzip2 "Same polynomial and init as MPEG-2, xorout 0xFFFFFFFF; check value 0xFC891918. This is the arithmetic the first release shipped under the MPEG-2 name."
    'crc-note-iso-hdlc "zlib-compatible · reflected input and output."
    'crc-note-xmodem "16-bit result · no reflection."
    'crc-note-sum8 "Add bytes modulo 256; this is an additive checksum."

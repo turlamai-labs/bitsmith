@@ -47,7 +47,7 @@ racket cli.rkt crc path=fw.hex preset=CRC-32/MPEG-2 start=0x08008000 end=0x0800F
 racket cli.rkt crc path=fw.bin preset=sum8 start=0x08000000 end=0x0800000F value=reject
 ```
 
-`inspect` 识别格式、逐条校验记录校验和，并报告数据段、空洞和校验失败的记录。`crc` 对一段地址范围计算 CRC 或校验和（`CRC-32/MPEG-2`、`CRC-32/ISO-HDLC`、`CRC-16/XMODEM`、`sum8`）；范围内的空洞按 `0xFF` 或 `0x00` 填充，填 `reject` 则直接报错。编辑与转换目前只在图形界面里提供（#28）。
+`inspect` 识别格式、逐条校验记录校验和，并报告数据段、空洞和校验失败的记录。`crc` 对一段地址范围计算 CRC 或校验和（`CRC-32/MPEG-2`、`CRC-32/BZIP2`、`CRC-32/ISO-HDLC`、`CRC-16/XMODEM`、`sum8`）；范围内的空洞按 `0xFF` 或 `0x00` 填充，填 `reject` 则直接报错。编辑与转换目前只在图形界面里提供（#28）。
 
 ## 数据与隐私
 

@@ -67,7 +67,8 @@
    'note-convert-bin "BIN 会用所选填充值实体化所有空洞。地址元数据被显式基址假设取代。"
 
    ;; ---- CRC preset notes ----
-   'crc-note-mpeg2 "汽车项目预设 · xorout 按项目要求取 0xFFFFFFFF。传统 MPEG-2 的 xorout 为 0x00000000。"
+   'crc-note-mpeg2 "汽车行业预设（AUTOSAR SecOC 等）· poly 0x04C11DB7，init 0xFFFFFFFF，xorout 0x00000000，无反射；标准校验值 0x0376E6E7。"
+   'crc-note-bzip2 "与 MPEG-2 同多项式和初值，xorout 为 0xFFFFFFFF；标准校验值 0xFC891918。首版曾以 MPEG-2 的名义提供这组参数。"
    'crc-note-iso-hdlc "与 zlib 兼容 · 输入输出均为反射。"
    'crc-note-xmodem "16 位结果 · 无反射。"
    'crc-note-sum8 "字节求和取模 256；这是加法校验。"

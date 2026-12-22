@@ -47,7 +47,7 @@ racket cli.rkt crc path=fw.hex preset=CRC-32/MPEG-2 start=0x08008000 end=0x0800F
 racket cli.rkt crc path=fw.bin preset=sum8 start=0x08000000 end=0x0800000F value=reject
 ```
 
-`inspect` detects the format, verifies every record checksum and reports segments, gaps and the records that failed verification. `crc` computes a CRC or checksum over an address range (`CRC-32/MPEG-2`, `CRC-32/ISO-HDLC`, `CRC-16/XMODEM`, `sum8`); unmapped bytes inside the range are filled with `0xFF` or `0x00`, or `reject` fails instead. Editing and conversion are GUI-only for now (#28).
+`inspect` detects the format, verifies every record checksum and reports segments, gaps and the records that failed verification. `crc` computes a CRC or checksum over an address range (`CRC-32/MPEG-2`, `CRC-32/BZIP2`, `CRC-32/ISO-HDLC`, `CRC-16/XMODEM`, `sum8`); unmapped bytes inside the range are filled with `0xFF` or `0x00`, or `reject` fails instead. Editing and conversion are GUI-only for now (#28).
 
 ## Data and privacy
 
