@@ -282,14 +282,15 @@
       {id:'crop',name:'Crop',desc:'Keep an inclusive address range',fields:[['start','First address to keep','0x08008000'],['end','Last address to keep','0x08009FFF']]},
       {id:'merge',name:'Merge',desc:'FBL + APP → combined image',fields:[['base','APP destination base','0x08008000'],['scenario','Placement','Separate ranges',['Separate ranges','Overlap FBL · error']]]},
       {id:'convert',name:'Convert',desc:'Make the output strategy explicit',fields:[['target','Target format','SREC',['HEX','SREC','BIN']],['width','S-record address width','S3',['S1','S2','S3']],['line','Data bytes per line','16',['16','32']],['value','Gap fill value','0xFF',['0x00','0xFF']],['base','BIN base address','0x08000000']]},
-      {id:'crc',name:'CRC',desc:'Compute from actual working bytes',fields:[['preset','Preset','CRC-32/MPEG-2',['CRC-32/MPEG-2','CRC-32/ISO-HDLC','CRC-16/XMODEM','sum8']],['start','Start address','0x08008000'],['end','End address · inclusive','0x08009FFF'],['value','Unmapped-byte policy','0xFF',['0xFF','0x00','Reject gaps']]]}
+      {id:'crc',name:'CRC',desc:'Compute from actual working bytes',fields:[['preset','Preset','CRC-32/MPEG-2',['CRC-32/MPEG-2','CRC-32/BZIP2','CRC-32/ISO-HDLC','CRC-16/XMODEM','sum8']],['start','Start address','0x08008000'],['end','End address · inclusive','0x08009FFF'],['value','Unmapped-byte policy','0xFF',['0xFF','0x00','Reject gaps']]]}
     ];
     const values=Object.fromEntries(specs.map(op=>[op.id,Object.fromEntries(op.fields.map(f=>[f[0],f[2]]))]));
     // #<operation-id> opens a card directly; the hash follows the selection.
     const wanted=location.hash.slice(1); if(specs.some(o=>o.id===wanted)) selected=wanted;
     $('stagedCount').textContent=specs.length+' operations';;
     const presets={
-      'CRC-32/MPEG-2':{bits:32,poly:0x04C11DB7,init:0xFFFFFFFF,xor:0xFFFFFFFF,reflect:false,note:'Automotive project preset · xorout follows the supplied brief (0xFFFFFFFF). Conventional MPEG-2 uses xorout 0x00000000.'},
+      'CRC-32/MPEG-2':{bits:32,poly:0x04C11DB7,init:0xFFFFFFFF,xor:0x00000000,reflect:false,note:'Automotive preset (AUTOSAR SecOC and friends) · no reflection; check value 0x0376E6E7.'},
+ 'CRC-32/BZIP2':{bits:32,poly:0x04C11DB7,init:0xFFFFFFFF,xor:0xFFFFFFFF,reflect:false,note:'Same polynomial and init as MPEG-2, xorout 0xFFFFFFFF · check value 0xFC891918.'},
       'CRC-32/ISO-HDLC':{bits:32,poly:0x04C11DB7,init:0xFFFFFFFF,xor:0xFFFFFFFF,reflect:true,note:'zlib-compatible · reflected input and output.'},
       'CRC-16/XMODEM':{bits:16,poly:0x1021,init:0,xor:0,reflect:false,note:'16-bit result · no reflection.'},
       'sum8':{bits:8,poly:0,init:0,xor:0,reflect:false,note:'Add bytes modulo 256; this is an additive checksum.'}

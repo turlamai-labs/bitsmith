@@ -203,7 +203,7 @@ shows."
        "err-empty-image")
      #:description
      "Compute a CRC or checksum over an inclusive address range of an image.
-Preset: CRC-32/MPEG-2, CRC-32/ISO-HDLC, CRC-16/XMODEM or sum8. Addresses
+Preset: CRC-32/MPEG-2, CRC-32/BZIP2, CRC-32/ISO-HDLC, CRC-16/XMODEM or sum8. Addresses
 accept 0x-prefixed hex or decimal. Unmapped bytes inside the range are
 filled with value 0xFF (default) or 0x00; value reject fails with
 err-crc-unmapped-at instead."

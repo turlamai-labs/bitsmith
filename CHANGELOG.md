@@ -7,6 +7,14 @@ this file's release section.
 
 ## [Unreleased]
 
+### Fixed
+
+- The `CRC-32/MPEG-2` preset now uses the standard xorout 0x00000000
+  (check value for `123456789` is 0x0376E6E7); it had shipped with
+  CRC-32/BZIP2's xorout 0xFFFFFFFF. That arithmetic is still available
+  as the new `CRC-32/BZIP2` preset. Results for the MPEG-2 preset change
+  accordingly in the GUI and the CLI (#30).
+
 ### Added
 
 - Agent command line: `racket cli.rkt` exposes Bitsmith through a Keel

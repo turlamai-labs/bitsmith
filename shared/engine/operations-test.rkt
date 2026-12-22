@@ -87,8 +87,9 @@
 
 (define crc (ok-value 'crc (crc-input good-path "CRC-32/MPEG-2" "0x08000000" "0x08000003")))
 (check-equal? (hash-ref crc "preset") "CRC-32/MPEG-2")
-; Golden value from the engine as shipped; see the note on the preset in #28.
-(check-equal? (hash-ref crc "value") "0x7E25E5E7")
+;; Golden value for the standard MPEG-2 parameters (xorout 0, #30); the
+;; engine's crc.rkt check value for "123456789" is 0x0376E6E7.
+(check-equal? (hash-ref crc "value") "0x81DA1A18")
 (check-equal? (hash-ref crc "bits") 32)
 (check-equal? (hash-ref crc "count") 4)
 (check-equal? (hash-ref crc "gaps") 0)

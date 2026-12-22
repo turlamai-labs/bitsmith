@@ -3,16 +3,18 @@
 ;; CRC / additive checksum presets over a byte list.
 ;;
 ;; Presets (parameters surface in the UI; never invented):
-;;   CRC-32/MPEG-2  — automotive project preset: poly 0x04C11DB7,
-;;                    init 0xFFFFFFFF, xorout 0xFFFFFFFF, no reflection.
-;;                    Note: conventional MPEG-2 uses xorout 0x00000000;
-;;                    the project brief pins 0xFFFFFFFF and the UI labels it.
+;;   CRC-32/MPEG-2  — poly 0x04C11DB7, init 0xFFFFFFFF, xorout 0x00000000,
+;;                    no reflection. The automotive preset (AUTOSAR SecOC
+;;                    and friends); check value 0x0376E6E7 (#30).
+;;   CRC-32/BZIP2   — same polynomial and init, xorout 0xFFFFFFFF. Kept so
+;;                    the arithmetic the first release shipped under the
+;;                    MPEG-2 name stays reachable under its right name.
 ;;   CRC-32/ISO-HDLC — zlib-compatible, reflected in/out.
 ;;   CRC-16/XMODEM  — poly 0x1021, init 0, xorout 0, no reflection.
 ;;   sum8           — additive, bytes modulo 256.
 ;;
-;; Reference vectors: ASCII "123456789" -> 0x0376E6E7 / 0xCBF43926 /
-;; 0x31C3 / 0xDD.
+;; Reference vectors: ASCII "123456789" -> 0x0376E6E7 / 0xFC891918 /
+;; 0xCBF43926 / 0x31C3 / 0xDD.
 
 (provide crc-presets
          crc-compute
@@ -64,9 +66,15 @@
    'mpeg2 (hasheq 'id 'mpeg2 'label "CRC-32/MPEG-2" 'bits 32
                   'poly 79764919 ; 0x04C11DB7
                   'init 4294967295
-                  'xor 4294967295
+                  'xor 0
                   'reflect #f
                   'note-key 'crc-note-mpeg2)
+   'bzip2 (hasheq 'id 'bzip2 'label "CRC-32/BZIP2" 'bits 32
+                  'poly 79764919
+                  'init 4294967295
+                  'xor 4294967295
+                  'reflect #f
+                  'note-key 'crc-note-bzip2)
    'iso-hdlc (hasheq 'id 'iso-hdlc 'label "CRC-32/ISO-HDLC" 'bits 32
                      'poly 79764919
                      'init 4294967295
@@ -104,18 +112,16 @@
 (module+ test
   (require rackunit)
   (define vector (map char->integer (string->list "123456789")))
-  ;; Project preset pins xorout 0xFFFFFFFF (labelled in the UI); this
-  ;; matches the catalog's CRC-32/BZIP2 arithmetic for the standard vector.
-  (check-equal? (crc-compute vector (hash-ref crc-presets 'mpeg2)) 4236843288) ; 0xFC891918
-  ;; Conventional MPEG-2 (xorout 0) cross-checks the non-reflected loop.
-  (check-equal?
-   (crc-compute vector (hash-set (hash-ref crc-presets 'mpeg2) 'xor 0))
-   58124007) ; 0x0376E6E7
+  ;; Standard check values (reveng catalogue order); #30 fixed the
+  ;; MPEG-2 preset, which had shipped with BZIP2's xorout.
+  (check-equal? (crc-compute vector (hash-ref crc-presets 'mpeg2)) 58124007) ; 0x0376E6E7
+  (check-equal? (crc-compute vector (hash-ref crc-presets 'bzip2)) 4236843288) ; 0xFC891918
   (check-equal? (crc-compute vector (hash-ref crc-presets 'iso-hdlc)) 3421780262) ; 0xCBF43926
   (check-equal? (crc-compute vector (hash-ref crc-presets 'xmodem)) 12739)     ; 0x31C3
   (check-equal? (crc-compute vector (hash-ref crc-presets 'sum8)) 221)         ; 0xDD
   ;; Empty input: initialized CRCs expose init ^ xorout.
-  (check-equal? (crc-compute '() (hash-ref crc-presets 'mpeg2)) 0)
+  (check-equal? (crc-compute '() (hash-ref crc-presets 'mpeg2)) 4294967295)
+  (check-equal? (crc-compute '() (hash-ref crc-presets 'bzip2)) 0)
   (check-equal? (crc-compute '() (hash-ref crc-presets 'iso-hdlc)) 0)
   (check-equal? (crc-compute '() (hash-ref crc-presets 'xmodem)) 0)
   (check-equal? (crc-compute '() (hash-ref crc-presets 'sum8)) 0))

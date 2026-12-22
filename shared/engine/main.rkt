@@ -230,6 +230,7 @@
 
 (define preset-by-id
   (hasheq "CRC-32/MPEG-2" 'mpeg2
+          "CRC-32/BZIP2" 'bzip2
           "CRC-32/ISO-HDLC" 'iso-hdlc
           "CRC-16/XMODEM" 'xmodem
           "sum8" 'sum8))
@@ -496,7 +497,7 @@
                         (field-text 'base (s lang 'field-base) "0x08000000")))
          (op-spec lang 'crc 'op-crc-name 'op-crc-desc (s lang 'op-badge-read)
                   (list (field-select 'preset (s lang 'field-preset)
-                                      (list "CRC-32/MPEG-2" "CRC-32/ISO-HDLC" "CRC-16/XMODEM" "sum8")
+                                      (list "CRC-32/MPEG-2" "CRC-32/BZIP2" "CRC-32/ISO-HDLC" "CRC-16/XMODEM" "sum8")
                                       "CRC-32/MPEG-2")
                         (field-text 'start (s lang 'field-start) "0x08008000")
                         (field-text 'end (s lang 'field-end) "0x08009FFF")
