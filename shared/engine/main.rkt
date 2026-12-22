@@ -36,6 +36,9 @@
 (provide api
          bitsmith-app-id
          app-version
+         (struct-out workspace)
+         error-text
+         op-params
          workspace-summary
          sample-workspace
          make-workspace-from-bytes
