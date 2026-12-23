@@ -122,6 +122,7 @@ jobs:
           raco glaze build \
             --entry main.rkt \
             --name Bitsmith \
+            --cli cli.rkt \
             --version "$VERSION" \
             --installer \
             --out dist
@@ -300,6 +301,7 @@ jobs:
           raco glaze build \
             --entry main.rkt \
             --name Bitsmith \
+            --cli cli.rkt \
             --version "$VERSION" \
             --icon dist/Bitsmith.icns \
             --sign "$identity" \
@@ -452,6 +454,7 @@ jobs:
           raco glaze build \
             --entry main.rkt \
             --name Bitsmith \
+            --cli cli.rkt \
             --version "$VERSION" \
             --publisher 'Turing Lambda' \
             --icon dist/Bitsmith.ico \
