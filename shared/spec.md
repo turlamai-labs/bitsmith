@@ -65,7 +65,7 @@ batch recipes / CI.
 - 2026-11-18 rename: **Bitsmith** — single nouns read as library names
   (keel/kiln/glaze are libraries); products use two-word compounds
   (flashpilot, keyward, movebit). bit + smith is compact yet self-explanatory
-  and format-agnostic. GitHub slug now turlamai/bitsmith.
+  and format-agnostic. GitHub slug now turlamai-labs/bitsmith.
 - 2026-11-13 previous name: **ImageBench** (HexView taken by an existing
   commercial tool; FlashForge collides with a 3D printer brand).
 - 2026-11-13 header templates + diff → phase 2.

@@ -4,7 +4,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-[Source](https://github.com/turlamai/bitsmith) · [Issues and feedback](https://github.com/turlamai/bitsmith/issues)
+[Source](https://github.com/turlamai-labs/bitsmith) · [Issues and feedback](https://github.com/turlamai-labs/bitsmith/issues)
 
 > **Development preview.** The engine and the desktop workbench are implemented and covered by tests, and development-preview installers are published. Full cross-platform installation qualification is still pending. Do not use it to prepare production firmware without independent verification. No purchase, trial expiry or paid feature gate is planned during this development phase.
 
@@ -21,21 +21,21 @@ Firmware engineers handling Intel HEX, Motorola S-record (S19/SREC) and raw BIN 
 
 ## Platforms and getting started
 
-Designed for macOS, Windows and Linux, using a Racket domain engine and a system-WebView UI via [Glaze](https://github.com/turlamai/glaze).
+Designed for macOS, Windows and Linux, using a Racket domain engine and a system-WebView UI via [Glaze](https://github.com/turlamai-labs/glaze).
 
 ### Install from a release
 
-Release assets (deb/rpm/AppImage/Flatpak/tar.gz, DMG/zip, MSI/zip) ship with each [tagged release](https://github.com/turlamai/bitsmith/releases). Verify the download before running it:
+Release assets (deb/rpm/AppImage/Flatpak/tar.gz, DMG/zip, MSI/zip) ship with each [tagged release](https://github.com/turlamai-labs/bitsmith/releases). Verify the download before running it:
 
 ```bash
-gh release download v<version> --repo turlamai/bitsmith --pattern 'bitsmith-<version>-macos-arm64.dmg'
-gh release download v<version> --repo turlamai/bitsmith --pattern SHA256SUMS
+gh release download v<version> --repo turlamai-labs/bitsmith --pattern 'bitsmith-<version>-macos-arm64.dmg'
+gh release download v<version> --repo turlamai-labs/bitsmith --pattern SHA256SUMS
 shasum -a 256 -c SHA256SUMS --ignore-missing
 ```
 
 The built-in **Check for updates** (records view, sidebar foot) only *notifies*: it verifies an Ed25519-signed update manifest and opens nothing by itself; the download and install stay in your hands.
 
-The [v0.1.0 release](https://github.com/turlamai/bitsmith/releases/tag/v0.1.0) reports five successful build legs, signed update-manifest verification and a macOS arm64 DMG launch smoke. Its macOS packages are ad-hoc signed, not Developer ID signed or notarized; Linux and Windows real-machine installation smoke is still outstanding. Consult each release's verification status and treat unqualified packages as development builds.
+The [v0.1.0 release](https://github.com/turlamai-labs/bitsmith/releases/tag/v0.1.0) reports five successful build legs, signed update-manifest verification and a macOS arm64 DMG launch smoke. Its macOS packages are ad-hoc signed, not Developer ID signed or notarized; Linux and Windows real-machine installation smoke is still outstanding. Consult each release's verification status and treat unqualified packages as development builds.
 
 ## Command line for agents
 
@@ -55,11 +55,11 @@ The intended workflow is fully local. Firmware contents must not be sent to onli
 
 ## Related tools
 
-[FlashPilot](https://github.com/turlamai/flashpilot) consumes firmware images during a declared ECU flashing workflow. Bitsmith prepares or inspects an image; FlashPilot owns communication with the ECU.
+[FlashPilot](https://github.com/turlamai-labs/flashpilot) consumes firmware images during a declared ECU flashing workflow. Bitsmith prepares or inspects an image; FlashPilot owns communication with the ECU.
 
 ### Building from source
 
-Requires [Racket](https://racket-lang.org/) 9.0+ with the `glaze` package installed (`raco pkg install --auto glaze`), `keel` for the command line (`raco pkg install --auto git+https://github.com/turlamai/keel.git`) and `crypto` (`raco pkg install --auto crypto`, needed by the update check).
+Requires [Racket](https://racket-lang.org/) 9.0+ with the `glaze` package installed (`raco pkg install --auto glaze`), `keel` for the command line (`raco pkg install --auto git+https://github.com/turlamai-labs/keel.git`) and `crypto` (`raco pkg install --auto crypto`, needed by the update check).
 
 ```bash
 raco test shared/engine/   # engine unit tests + agent operation table (round-trip verified samples)
@@ -71,8 +71,8 @@ racket main.rkt            # run the desktop workbench
 
 ## Development and feedback
 
-Review current work in [Issues](https://github.com/turlamai/bitsmith/issues). Please report a minimal **synthetic** sample image, expected and actual addresses/checksums, and platform information; never upload confidential production firmware. Contribution rules and the checks to run before pushing are in [CONTRIBUTING.md](CONTRIBUTING.md).
+Review current work in [Issues](https://github.com/turlamai-labs/bitsmith/issues). Please report a minimal **synthetic** sample image, expected and actual addresses/checksums, and platform information; never upload confidential production firmware. Contribution rules and the checks to run before pushing are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-AGPL-3.0; see [LICENSE](LICENSE). Third-party components shipped in the packages are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The current family decision is [delivery before monetization](https://github.com/turlamai/turlamai.github.io/blob/master/PORTFOLIO.md); it does not alter the source license.
+AGPL-3.0; see [LICENSE](LICENSE). Third-party components shipped in the packages are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The current family decision is [delivery before monetization](https://github.com/turlamai-labs/turlamai.github.io/blob/master/PORTFOLIO.md); it does not alter the source license.
