@@ -55,7 +55,7 @@ racket cli.rkt crc path=fw.bin preset=sum8 start=0x08000000 end=0x0800000F value
 
 ## 相关产品
 
-[FlashPilot](https://github.com/turlamai-labs/flashpilot) 负责声明式 ECU 刷写。Bitsmith 负责检查、准备镜像，FlashPilot 负责通过总线与 ECU 通信。
+[Crucible](https://github.com/turlamai-labs/crucible) 负责声明式 ECU 刷写。Bitsmith 负责检查、准备镜像，Crucible 负责通过总线与 ECU 通信。
 
 ## 从源码构建
 

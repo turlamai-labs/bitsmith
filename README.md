@@ -55,7 +55,7 @@ The intended workflow is fully local. Firmware contents must not be sent to onli
 
 ## Related tools
 
-[FlashPilot](https://github.com/turlamai-labs/flashpilot) consumes firmware images during a declared ECU flashing workflow. Bitsmith prepares or inspects an image; FlashPilot owns communication with the ECU.
+[Crucible](https://github.com/turlamai-labs/crucible) consumes firmware images during a declared ECU flashing workflow. Bitsmith prepares or inspects an image; Crucible owns communication with the ECU.
 
 ### Building from source
 
