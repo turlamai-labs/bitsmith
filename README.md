@@ -25,7 +25,7 @@ Designed for macOS, Windows and Linux, using a Racket domain engine and a system
 
 ### Install from a release
 
-Release assets (deb/rpm/AppImage/Flatpak/tar.gz, DMG/zip, MSI/zip) ship with each [tagged release](https://github.com/turlamai-labs/bitsmith/releases). Verify the download before running it:
+Release assets (deb/rpm/AppImage/Flatpak/tar.gz, DMG/zip, MSI/zip) ship with each [tagged release](https://github.com/turlamai-labs/bitsmith/releases); the [product page](https://bitsmith.jrtx.site/) serves them through `dl.jrtx.site`. Verify the download before running it:
 
 ```bash
 gh release download v<version> --repo turlamai-labs/bitsmith --pattern 'bitsmith-<version>-macos-arm64.dmg'
