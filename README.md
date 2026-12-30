@@ -23,7 +23,7 @@ Firmware engineers handling Intel HEX, Motorola S-record (S19/SREC) and raw BIN 
 
 Designed for macOS, Windows and Linux, using a Racket domain engine and a system-WebView UI via [Glaze](https://github.com/turlamai-labs/glaze).
 
-### Install from a release
+## Install
 
 Release assets (deb/rpm/AppImage/Flatpak/tar.gz, DMG/zip, MSI/zip) ship with each [tagged release](https://github.com/turlamai-labs/bitsmith/releases); the [product page](https://bitsmith.jrtx.site/) serves them through `dl.jrtx.site`. Verify the download before running it:
 

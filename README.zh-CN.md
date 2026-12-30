@@ -23,7 +23,7 @@ Intel HEX、Motorola S-record（S19/SREC）和原始 BIN 文件，应按**地址
 
 面向 macOS、Windows、Linux，Racket 领域引擎 + [Glaze](https://github.com/turlamai-labs/glaze) 提供的系统 WebView UI。
 
-### 从 release 安装
+## 安装
 
 每个 [tagged release](https://github.com/turlamai-labs/bitsmith/releases) 附带安装产物（deb/rpm/AppImage/Flatpak/tar.gz、DMG/zip、MSI/zip），[产品页](https://bitsmith.jrtx.site/)经 `dl.jrtx.site` 中转提供下载。运行前先校验：
 
